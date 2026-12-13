@@ -7,29 +7,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:v5.4
+      image: espressif/idf:release-v6.1
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Build ESP32-C3 Firmware
+        shell: bash
         run: |
-          . /opt/esp/idf/export.sh
-          idf.py set-target esp32c3
-          cat << 'EOF' >> sdkconfig
-          CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI=y
-          CONFIG_OLED_SSD1306_128X64=y
-          CONFIG_LANGUAGE_EN_US=y
-          CONFIG_WAKE_WORD_DISABLED=y
-          CONFIG_USE_ESP_WAKE_WORD=n
-          EOF
-          idf.py reconfigure
-          idf.py build
-          esptool.py --chip esp32c3 merge_bin -o mi-tech-bot.bin @build/flash_args
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py bread-compact-wifi --name bread-compact-wifi-128x64
 
       - name: Upload Firmware Bin
         uses: actions/upload-artifact@v4
         with:
           name: Mi-Tech-Bot-Firmware
-          path: mi-tech-bot.bin
-          
+          path: build/merged-binary.bin
