@@ -71,7 +71,7 @@ void Application::Initialize() {
     auto display = board.GetDisplay();
     display->SetupUI();
     // Print board name/version info
-    display->SetChatMessage("system", SystemInfo::GetUserAgent().c_str());
+    display->SetChatMessage("system", "Mi Technology");
 
     // Setup the audio service
     auto codec = board.GetAudioCodec();
